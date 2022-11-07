@@ -1,3 +1,6 @@
+// Module: @hyperlex/mammoth@1.4.10
+// License: BSD-2-Clause
+//
 // Module: base64-js@1.3.1
 // License: MIT
 //
@@ -29,9 +32,6 @@
 // License: MIT or GPLv3
 //
 // Module: lop@0.4.1
-// License: BSD-2-Clause
-//
-// Module: mammoth@1.4.9
 // License: BSD-2-Clause
 //
 // Module: option@0.2.4

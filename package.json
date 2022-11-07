@@ -1,6 +1,6 @@
 {
-  "name": "mammoth",
-  "version": "1.4.9",
+  "name": "@hyperlex/mammoth",
+  "version": "1.4.10",
   "author": "Michael Williamson <mike@zwobble.org>",
   "description": "Convert Word documents from docx to simple HTML and Markdown",
   "keywords": [
@@ -14,7 +14,7 @@
   "main": "./lib/index.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mwilliamson/mammoth.js.git"
+    "url": "git+https://github.com/hyperlex/mammoth.js.git"
   },
   "dependencies": {
     "argparse": "~1.0.3",
@@ -53,5 +53,13 @@
     "underscore": "~1.13.1",
     "elliptic": "~6.5.4",
     "minimist": "~1.2.5"
+  },
+  "bugs": {
+    "url": "https://github.com/hyperlex/mammoth.js/issues"
+  },
+  "homepage": "https://github.com/hyperlex/mammoth.js#readme",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
   }
 }
