@@ -5,7 +5,7 @@ module.exports = {
   // entry: "./lib/index.js",
   entry: "./index.js",
   output: {
-    libraryTarget: 'esm',
+    libraryTarget: 'umd',
     libraryExport: 'mammoth' ,
     path: path.resolve(__dirname, 'dist'),
     filename: 'mammoth.js'
