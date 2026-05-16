@@ -454,6 +454,39 @@ test('docx hyperlink with anchor is converted to <a>', function() {
     });
 });
 
+test('docx hyperlink with javascript: href is ignored', function() {
+    var hyperlink = new documents.Hyperlink(
+        [runOfText("Hello.")],
+        {href: "javascript:alert(1)"}
+    );
+    var converter = new DocumentConverter();
+    return converter.convertToHtml(hyperlink).then(function(result) {
+        assert.equal(result.value, 'Hello.');
+    });
+});
+
+test('docx hyperlink with vbscript: href is ignored', function() {
+    var hyperlink = new documents.Hyperlink(
+        [runOfText("Hello.")],
+        {href: "vbscript:msgbox(1)"}
+    );
+    var converter = new DocumentConverter();
+    return converter.convertToHtml(hyperlink).then(function(result) {
+        assert.equal(result.value, 'Hello.');
+    });
+});
+
+test('docx hyperlink with data: href is ignored', function() {
+    var hyperlink = new documents.Hyperlink(
+        [runOfText("Hello.")],
+        {href: "data:text/html,<script>alert(1)</script>"}
+    );
+    var converter = new DocumentConverter();
+    return converter.convertToHtml(hyperlink).then(function(result) {
+        assert.equal(result.value, 'Hello.');
+    });
+});
+
 test('hyperlink target frame is used as anchor target', function() {
     var hyperlink = new documents.Hyperlink(
         [runOfText("Hello.")],
