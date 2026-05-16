@@ -525,15 +525,15 @@ mammoth.images.imgElement(function(image) {
 
 ### Security
 
-Mammoth performs no sanitisation of the source document,
-and should therefore be used extremely carefully with untrusted user input.
-For instance:
+By default, Mammoth fetches some resources (such as images) and generates HTML.
+To avoid security issues, Mammoth performs the following checks:
 
-* Source documents can contain links with `javascript:` targets.
-  If, for instance, you allow users to upload source documents,
-  automatically convert the document into HTML,
-  and embed the HTML into your website without sanitisation,
-  this may create links that can execute arbitrary JavaScript when clicked.
+* Hyperlinks with `javascript:`, `vbscript:`, and `data:` schemes are stripped from the output.
+* External file resources are only accessed if `options.externalFileAccess` is set to `true`. This prevents an attacker from exfiltrating local files when rendering a document.
+
+Beyond these basic checks, Mammoth performs no other HTML sanitisation.
+You should therefore be extremely careful when using Mammoth with untrusted user input and consider pairing Mammoth with a robust HTML sanitiser.
+For instance:
 
 * Source documents may reference files outside of the source document.
   If, for instance, you allow users to upload source documents to a server,
