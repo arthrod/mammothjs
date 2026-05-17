@@ -868,6 +868,36 @@ test('long documents do not cause stack overflow', function() {
     });
 });
 
+test('javascript URIs are removed from hyperlinks', function() {
+    var hyperlink = new documents.Hyperlink([new documents.Text("Click me")], {
+        href: "javascript:alert('XSS')"
+    });
+    var converter = new DocumentConverter();
+    return converter.convertToHtml(hyperlink).then(function(result) {
+        assert.equal(result.value, '<a>Click me</a>');
+    });
+});
+
+test('vbscript URIs are removed from hyperlinks', function() {
+    var hyperlink = new documents.Hyperlink([new documents.Text("Click me")], {
+        href: "vbscript:msgbox('XSS')"
+    });
+    var converter = new DocumentConverter();
+    return converter.convertToHtml(hyperlink).then(function(result) {
+        assert.equal(result.value, '<a>Click me</a>');
+    });
+});
+
+test('data URIs are removed from hyperlinks', function() {
+    var hyperlink = new documents.Hyperlink([new documents.Text("Click me")], {
+        href: "data:text/html,<script>alert('XSS')</script>"
+    });
+    var converter = new DocumentConverter();
+    return converter.convertToHtml(hyperlink).then(function(result) {
+        assert.equal(result.value, '<a>Click me</a>');
+    });
+});
+
 function paragraphOfText(text, styleId, styleName) {
     var run = runOfText(text);
     return new documents.Paragraph([run], {
