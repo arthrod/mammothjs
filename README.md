@@ -545,6 +545,13 @@ For instance:
   To enable access when converting trusted source documents,
   set `options.externalFileAccess` to `true`.
 
+* The conversion may exhibit pathological performance on certain documents:
+  it's likely possible to craft a source document that causes high CPU or memory usage.
+  Depending on the performance constraints of your application and the likelihood of receiving untrusted input,
+  you may wish to consider isolating any calls to Mammoth,
+  such as running Mammoth in a separate thread with a timeout,
+  to prevent denial-of-service attacks.
+
 ### Document transforms
 
 **The API for document transforms should be considered unstable,
@@ -928,6 +935,12 @@ div.aside > h2
 You can nest elements to any depth.
 
 ## Upgrading to later versions
+
+### 1.13.0
+
+The use of bluebird promises has been replaced with native promises. Any callers
+that rely on bluebird promises can convert the returned promise into a bluebird
+promise using `bluebird.Promise.resolve()`.
 
 ### 1.0.0
 
